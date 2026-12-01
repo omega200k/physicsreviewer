@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Formula Reviewer</title>
+<style>
+  :root{--ink:#172033;--muted:#62708a;--bg:#f4f7fb;--card:#fff;--blue:#2563eb;--blue2:#dbeafe;--green:#15803d;--red:#b91c1c;--line:#d9e1ee}
+  *{box-sizing:border-box} html{font-size:16px} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:1050px;margin:auto;padding:28px 18px 50px}.hero{background:linear-gradient(135deg,#173b78,#2563eb);color:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 8px 24px #173b7826}.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px)}.hero p{margin:0;max-width:760px;color:#e9f1ff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px #173b7808}.card h2{font-size:19px;margin:0 0 14px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.control label{display:block;font-weight:700;font-size:13px;margin-bottom:5px;color:var(--muted)}select,input,button{font:inherit}select,input{width:100%;padding:10px 11px;border:1px solid #b9c7db;border-radius:9px;background:#fff;color:var(--ink)}button{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f9;color:var(--ink)}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}.hint{font-size:13px;color:var(--muted)}
+  .formula-list{display:grid;gap:9px;max-height:480px;overflow:auto}.formula{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdff}.formula strong{display:block;color:#1e4fa5}.eq{font-family:Georgia,serif;font-size:18px;margin:2px 0}.formula small{color:var(--muted)}
+  .constants{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.constant{padding:11px 12px;border:1px solid #cfe0ff;border-radius:10px;background:#f7faff}.constant strong{display:block;color:#1e4fa5}.constant .eq{font-size:17px}.constant small{color:var(--muted)}
+  .quiz{display:none;margin-top:18px}.quiz.active{display:block}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.progress{height:9px;background:#e5ebf5;border-radius:20px;overflow:hidden;margin:14px 0 22px}.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}.topic{display:inline-block;color:#1e4fa5;background:var(--blue2);font-weight:750;font-size:12px;border-radius:99px;padding:4px 9px;margin-bottom:10px}.question{font-size:21px;font-weight:700;line-height:1.35;margin:0 0 18px}.rounding{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:9px}.choices{display:grid;gap:10px}.choice{text-align:left;background:#fff;border:1px solid #bdcbe0;color:var(--ink)}.choice:hover{border-color:var(--blue);background:#f7faff}.choice.selected{border-color:#94a3b8;background:#f1f5f9}.choice .letter{font-weight:800;color:var(--blue);margin-right:8px}.choice .eq{font-size:18px}.feedback{display:none;margin-top:15px;padding:14px;border-radius:10px}.feedback.show{display:block}.answer{font-family:Georgia,serif;font-size:18px;margin-top:5px}.quiznav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.result{text-align:center}.score{font-size:48px;font-weight:850;color:#1e4fa5}.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;margin-top:20px;text-align:center}.review-cell{border:2px solid;border-radius:10px;padding:9px 5px;font-weight:800}.review-cell b{display:block;font-size:20px}.review-cell small{display:block;font-size:11px}.review-cell.correct{border-color:#22c55e;background:#dcfce7;color:#166534}.review-cell.incorrect{border-color:#ef4444;background:#fee2e2;color:#991b1b}.wrong-details{display:grid;gap:10px;text-align:left;margin-top:20px}.wrong-detail{border-left:5px solid #ef4444;background:#fff5f5;padding:12px;border-radius:8px}.wrong-detail b{display:block}.review-list{display:grid;gap:9px;text-align:left;margin-top:18px}.review-item{border:1px solid var(--line);border-radius:10px;padding:11px}.review-item b{display:block}.muted{color:var(--muted)}
+  @media(max-width:1000px){.wrap{max-width:900px;padding:24px 16px 42px}.hero{padding:24px}.formula-list{max-height:420px}}
+  @media(max-width:700px){html{font-size:15px}.grid,.controls,.constants{grid-template-columns:1fr}.wrap{padding:18px 12px 34px}.hero{padding:21px 19px;border-radius:15px}.hero h1{font-size:30px}.card{padding:16px;border-radius:13px}.question{font-size:19px}.formula-list{max-height:none}.topline{align-items:flex-start}.quiznav{gap:10px}.quiznav button{flex:1}.actions button{width:100%}}
+  @media(max-width:420px){html{font-size:14px}.wrap{padding:12px 8px 26px}.hero{padding:18px 15px}.hero h1{font-size:26px}.hero p{font-size:14px}.card{padding:13px}.controls{gap:9px}.question{font-size:18px}.choice{padding:10px}.eq{font-size:16px}.constants{gap:8px}.constant{padding:10px}.topline{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero"><h1>Physics Formula Reviewer</h1><p>Modules 1–10: fluids, thermal physics, electricity, magnetism, electromagnetic induction, and optics. Use the given values to calculate the answer, then check the substitution and final calculation.</p></section>
+  <section class="grid" id="setupGrid">
+    <div class="card"><h2>Set up your practice</h2><div class="controls">
+      <div class="control"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+      <div class="control"><label for="amount">Questions</label><input id="amount" type="number" min="1" value="10" step="1" inputmode="numeric"><span class="hint" id="amountHint">Available questions: 29</span></div>
+      <div class="control"><label for="topic">Topic</label><select id="topic"><option value="all">All modules</option><option value="m1">Module 1 · Fluid Mechanics</option><option value="m2">Module 2 · Thermal Physics</option><option value="m3">Module 3 · Electric Charge &amp; Force</option><option value="m4">Module 4 · Electric Field</option><option value="m5">Module 5 · Electric Potential</option><option value="m6">Module 6 · Capacitors</option><option value="m7">Module 7 · Current &amp; DC Circuits</option><option value="m8">Module 8 · Magnetic Field</option><option value="m9">Module 9 · Electromagnetic Induction</option><option value="m10">Module 10 · Light &amp; Optics</option></select></div>
+    </div><div class="actions"><button class="primary" id="start">Start reviewer</button><span class="hint">Questions are randomized each time.</span></div></div>
+    <div class="card"><h2>How to use this reviewer</h2><ol class="muted"><li>Read the numerical problem and identify what is being asked.</li><li>Calculate your answer before choosing an option.</li><li>Continue through the session without seeing whether you are right or wrong.</li><li>Review the green/red answer grid and worked solutions at the end.</li></ol></div>
+  </section>
+  <section class="card" style="margin-top:18px"><h2>Formula bank</h2><div class="formula-list" id="formulas"></div></section>
+  <section class="card" style="margin-top:18px"><h2>Default constants and values</h2><p class="muted" style="margin-top:-6px">Use these when the problem does not provide a different value. Keep units consistent.</p><div class="constants" id="constants"></div></section>
+  <section class="card quiz" id="quiz"><div class="topline"><strong id="counter">Question 1 of 10</strong><span id="scoreLive">Score: 0</span></div><div class="progress"><i id="bar"></i></div><div id="questionArea"></div><div class="quiznav"><button class="secondary" id="restart">Restart</button><button class="primary" id="next" disabled>Next question</button></div></section>
+  <section class="card quiz" id="result"></section>
+</main>
+<script>
+const formulas=[
+ {id:'u-points',topic:'Module 5 · Electric Potential',name:'Electric potential energy of two point charges',eq:'U = k q₁q₂ / r',use:'Two point charges are separated by a distance r.'},
+ {id:'work-u',topic:'Module 5 · Electric Potential',name:'Work and potential energy',eq:'W = −ΔU',use:'The electric force does work while potential energy changes.'},
+ {id:'work-field',topic:'Module 5 · Electric Potential',name:'Work in a uniform electric field',eq:'W = qEd',use:'A charge moves a distance d through a uniform field.'},
+ {id:'potential',topic:'Module 5 · Electric Potential',name:'Electric potential from potential energy',eq:'V = U / q₀  (or U = q₀V)',use:'Relate potential energy to the test charge.'},
+ {id:'v-point',topic:'Module 5 · Electric Potential',name:'Potential from one point charge',eq:'V = kq / r',use:'Find voltage/potential due to one point charge.'},
+ {id:'v-many',topic:'Module 5 · Electric Potential',name:'Potential from several point charges',eq:'V = k Σ(qᵢ / rᵢ)',use:'Add scalar potentials from multiple point charges.'},
+ {id:'v-work',topic:'Module 5 · Electric Potential',name:'Work per unit charge',eq:'Wₐ→ᵦ / q₀ = Vₐ − Vᵦ',use:'Find work per charge from two electric potentials.'},
+ {id:'cap-basic',topic:'Module 6 · Capacitors',name:'Capacitance definition',eq:'C = Q / ΔV',use:'Relate charge stored and potential difference.'},
+ {id:'cap-plate',topic:'Module 6 · Capacitors',name:'Parallel-plate capacitance in vacuum',eq:'C = ε₀A / d',use:'Use plate area and separation in vacuum/air.'},
+ {id:'cap-dielectric',topic:'Module 6 · Capacitors',name:'Capacitance with a dielectric',eq:'C = kε₀A / d = kC₀',use:'A dielectric completely fills the space between plates.'},
+ {id:'cap-field',topic:'Module 6 · Capacitors',name:'Electric field between capacitor plates',eq:'E = Q / (ε₀A)',use:'Find the field using charge and plate area.'},
+ {id:'cap-par',topic:'Module 6 · Capacitors',name:'Equivalent capacitance in parallel',eq:'Cₜ = C₁ + C₂ + …',use:'Capacitors share the same potential difference.'},
+ {id:'cap-ser',topic:'Module 6 · Capacitors',name:'Equivalent capacitance in series',eq:'1/Cₜ = 1/C₁ + 1/C₂ + …',use:'Capacitors carry the same charge.'},
+ {id:'cap-energy',topic:'Module 6 · Capacitors',name:'Energy stored in a capacitor',eq:'U = ½QΔV = ½C(ΔV)² = Q²/(2C)',use:'Find stored electrical energy.'},
+ {id:'current',topic:'Module 7 · Current & DC Circuits',name:'Electric current',eq:'I = Q / t',use:'Charge flows during a time interval.'},
+ {id:'density',topic:'Module 7 · Current & DC Circuits',name:'Current density',eq:'J = I / A = σE',use:'Current per cross-sectional area, or conductivity and field.'},
+ {id:'resistivity',topic:'Module 7 · Current & DC Circuits',name:'Resistance from resistivity',eq:'R = ρL/A = L/(σA)',use:'A conductor’s length, area, resistivity, or conductivity is given.'},
+ {id:'ohm',topic:'Module 7 · Current & DC Circuits',name:'Ohm’s law',eq:'ΔV = IR  (also R = ΔV/I)',use:'Relate voltage, current, and resistance.'},
+ {id:'temp-r',topic:'Module 7 · Current & DC Circuits',name:'Resistance at another temperature',eq:'R = R₀[1 + α(T − T₀)]',use:'Resistance changes with temperature.'},
+ {id:'power',topic:'Module 7 · Current & DC Circuits',name:'Electrical power',eq:'P = W/t = IV = V²/R = I²R',use:'Rate of energy transfer or power in a resistor.'},
+ {id:'energy',topic:'Module 7 · Current & DC Circuits',name:'Electrical energy',eq:'E = PΔt = IΔtΔV',use:'Energy delivered over time.'},
+ {id:'emf-loop',topic:'Module 7 · Current & DC Circuits',name:'EMF with internal resistance',eq:'ε = I(R + r)',use:'A battery with load R and internal resistance r supplies current.'},
+ {id:'terminal',topic:'Module 7 · Current & DC Circuits',name:'Terminal voltage',eq:'V = ε − Ir',use:'Find the voltage at a battery’s terminals while current flows.'},
+ {id:'r-ser',topic:'Module 7 · Current & DC Circuits',name:'Resistors in series',eq:'Rₑq = R₁ + R₂ + …',use:'The same current flows through each resistor.'},
+ {id:'r-par',topic:'Module 7 · Current & DC Circuits',name:'Resistors in parallel',eq:'1/Rₑq = 1/R₁ + 1/R₂ + …',use:'Each branch has the same voltage.'},
+ {id:'kcl',topic:'Module 7 · Current & DC Circuits',name:'Kirchhoff’s current law',eq:'ΣI = 0  (I entering = I leaving)',use:'Analyze currents at a junction/node.'},
+ {id:'kvl',topic:'Module 7 · Current & DC Circuits',name:'Kirchhoff’s voltage law',eq:'ΣV = 0',use:'Analyze potential changes around a closed loop.'},
+ {id:'fluid-pressure',topic:'Module 1 · Fluid Mechanics',name:'Pressure at depth',eq:'P = P₀ + ρgh',use:'Find absolute pressure at a depth in a fluid.'},
+ {id:'pascal',topic:'Module 1 · Fluid Mechanics',name:'Pascal’s principle',eq:'F₁/A₁ = F₂/A₂',use:'Relate forces and piston areas in a hydraulic system.'},
+ {id:'buoyant',topic:'Module 1 · Fluid Mechanics',name:'Buoyant force',eq:'Fᵦ = ρfluid Vdisplaced g',use:'Find the upward force on an immersed or floating object.'},
+ {id:'linear-exp',topic:'Module 2 · Thermal Physics',name:'Linear thermal expansion',eq:'ΔL = αL₀ΔT',use:'Find the length change caused by a temperature change.'},
+ {id:'heat-temp',topic:'Module 2 · Thermal Physics',name:'Heat and temperature change',eq:'Q = mcΔT',use:'Find heat transferred when a substance changes temperature.'},
+ {id:'latent-heat',topic:'Module 2 · Thermal Physics',name:'Latent heat',eq:'Q = mL',use:'Find heat involved in a phase change.'},
+ {id:'first-law',topic:'Module 2 · Thermal Physics',name:'First law of thermodynamics',eq:'ΔU = Q − W',use:'Relate internal-energy change, heat, and work done by a system.'},
+ {id:'charge-quant',topic:'Module 3 · Electric Charge & Force',name:'Quantization of charge',eq:'Q = ne',use:'Find total charge from an integer number of elementary charges.'},
+ {id:'coulomb-force',topic:'Module 3 · Electric Charge & Force',name:'Coulomb’s law',eq:'Fₑ = k|q₁q₂|/r²',use:'Find the electric force between two point charges.'},
+ {id:'field-point',topic:'Module 4 · Electric Field',name:'Electric field from a point charge',eq:'E = k|q|/r²',use:'Find electric-field magnitude at a distance from a charge.'},
+ {id:'field-force',topic:'Module 4 · Electric Field',name:'Force from electric field',eq:'F = qE',use:'Find the force on a charge placed in an electric field.'},
+ {id:'mag-charge',topic:'Module 8 · Magnetic Field',name:'Magnetic force on a moving charge',eq:'F = qvB sinθ',use:'Find force on a moving charge in a magnetic field.'},
+ {id:'mag-wire',topic:'Module 8 · Magnetic Field',name:'Magnetic force on a wire',eq:'F = ILB sinθ',use:'Find force on a current-carrying conductor.'},
+ {id:'solenoid',topic:'Module 8 · Magnetic Field',name:'Field inside a long solenoid',eq:'B = μ₀nI',use:'Find the magnetic field inside a long solenoid.'},
+ {id:'flux',topic:'Module 9 · Electromagnetic Induction',name:'Magnetic flux',eq:'ΦB = BA cosθ',use:'Find magnetic flux through a uniform field and area.'},
+ {id:'faraday',topic:'Module 9 · Electromagnetic Induction',name:'Faraday’s law',eq:'ε = −NΔΦB/Δt',use:'Find induced emf from a changing magnetic flux.'},
+ {id:'transformer',topic:'Module 9 · Electromagnetic Induction',name:'Transformer voltage ratio',eq:'Vs/Vp = Ns/Np',use:'Relate primary and secondary voltages and turns.'},
+ {id:'motional-emf',topic:'Module 9 · Electromagnetic Induction',name:'Motional emf',eq:'ε = BLv',use:'Find emf induced in a conductor moving through a magnetic field.'},
+ {id:'wave-light',topic:'Module 10 · Light & Optics',name:'Wave relationship for light',eq:'c = fλ',use:'Relate light speed, frequency, and wavelength in vacuum.'},
+ {id:'photon-energy',topic:'Module 10 · Light & Optics',name:'Photon energy',eq:'E = hf',use:'Find the energy of a photon from its frequency.'},
+ {id:'snell',topic:'Module 10 · Light & Optics',name:'Snell’s law',eq:'n₁ sinθ₁ = n₂ sinθ₂',use:'Find the refraction angle when light crosses media.'}
+];
+const constants=[
+ {name:'Permittivity of free space',eq:'ε₀ = 8.854 × 10⁻¹² F/m',note:'Also equivalent to C²/(N·m²). Use in vacuum/air capacitor formulas.'},
+ {name:'Coulomb constant',eq:'k = 8.988 × 10⁹ N·m²/C² ≈ 9.00 × 10⁹',note:'Use in electric potential and point-charge energy formulas.'},
+ {name:'Elementary charge',eq:'e = 1.602 × 10⁻¹⁹ C',note:'Magnitude of the charge of one proton or electron.'},
+ {name:'Relative permittivity of vacuum',eq:'kᵣ = 1',note:'For a dielectric, use the given dielectric constant k instead.'},
+ {name:'Common metric prefixes',eq:'μ = 10⁻⁶ · n = 10⁻⁹ · p = 10⁻¹²',note:'Useful for converting capacitance, charge, and other quantities.'},
+ {name:'Material-dependent values',eq:'ρ, σ, and α are not universal constants',note:'Use the value given in the problem or the appropriate material table.'}
+ ,{name:'Gravitational acceleration',eq:'g = 9.80 m/s²',note:'Use near Earth’s surface unless the problem gives another value.'}
+ ,{name:'Permeability of free space',eq:'μ₀ = 4π × 10⁻⁷ T·m/A',note:'Use in magnetic-field and solenoid formulas.'}
+ ,{name:'Speed of light in vacuum',eq:'c = 3.00 × 10⁸ m/s',note:'Use in light-wave and electromagnetic-spectrum calculations.'}
+ ,{name:'Planck constant',eq:'h = 6.63 × 10⁻³⁴ J·s',note:'Use for photon energy E = hf.'}
+ ,{name:'Water specific heat',eq:'cwater = 4186 J/(kg·°C)',note:'Use for heating or cooling water when no other value is given.'}
+ ,{name:'Water density',eq:'ρwater = 1000 kg/m³',note:'Use for water-pressure and buoyancy problems unless another value is given.'}
+];
+const qs=[
+ ['easy','m5','A pair of point charges has known values q₁, q₂ and separation r. Which equation gives their electric potential energy?','u-points','Use the two-charge energy relationship; include both charges and their separation.'],
+ ['easy','m5','A charge moves through a uniform electric field with field magnitude E over distance d. Which equation gives the work done by the field?','work-field','The clue is a uniform field and a displacement: W = qEd.'],
+ ['easy','m5','A problem gives electric potential energy U and test charge q₀ and asks for electric potential V.','potential','Potential is potential energy per unit charge: V = U/q₀.'],
+ ['easy','m5','Find the electric potential at a point a distance r from one point charge q.','v-point','For one point charge, potential is kq/r.'],
+ ['medium','m5','Several point charges surround point P. Their distances from P are different. Which relationship finds the net potential at P?','v-many','Electric potential is scalar, so add kqᵢ/rᵢ algebraically.'],
+ ['medium','m5','A question asks for the work per unit charge when a charge moves from point a to point b, where Vₐ and Vᵦ are known.','v-work','Use the potential difference relationship W/q₀ = Vₐ − Vᵦ.'],
+ ['easy','m6','A capacitor stores charge Q when the potential difference across it is ΔV. Find its capacitance.','cap-basic','Capacitance is charge divided by potential difference.'],
+ ['easy','m6','A parallel-plate capacitor in vacuum has plate area A and plate separation d. Find C.','cap-plate','Use the geometry of a parallel-plate capacitor: ε₀A/d.'],
+ ['medium','m6','A dielectric with constant k completely fills a capacitor that originally had capacitance C₀. Find the new capacitance.','cap-dielectric','A complete dielectric increases the original capacitance by factor k.'],
+ ['medium','m6','A capacitor has charge Q and plate area A. Find the electric field magnitude between the plates.','cap-field','Use charge divided by ε₀ times plate area.'],
+ ['easy','m6','Several capacitors are connected in parallel. Which equation finds their equivalent capacitance?','cap-par','Parallel capacitances add directly.'],
+ ['easy','m6','Several capacitors are connected in series. Which equation finds their equivalent capacitance?','cap-ser','Series capacitances add by reciprocals.'],
+ ['medium','m6','A question asks for energy stored in a capacitor when C and ΔV are known.','cap-energy','Use U = ½C(ΔV)²; equivalent forms can be used if Q is given instead.'],
+ ['easy','m7','A charge Q flows through a wire in time t. Find the average current.','current','Current is the rate of charge flow: I = Q/t.'],
+ ['easy','m7','A wire carries current I and has cross-sectional area A. Find the current density.','density','Current density is current per area: J = I/A.'],
+ ['medium','m7','A wire’s length L, cross-sectional area A, and resistivity ρ are known. Find its resistance.','resistivity','Use the material and geometry relationship R = ρL/A.'],
+ ['easy','m7','A resistor has voltage ΔV across it and current I through it. Find its resistance.','ohm','Ohm’s law rearranges to R = ΔV/I.'],
+ ['medium','m7','A metal resistor has known R₀ at T₀ and temperature coefficient α. Find its resistance at T.','temp-r','Use the temperature-adjusted resistance equation.'],
+ ['easy','m7','A device operates at voltage V and current I. Find its electrical power.','power','Power can be found directly with P = IV.'],
+ ['easy','m7','A device uses power P for time Δt. Find the electrical energy delivered.','energy','Energy is power multiplied by time.'],
+ ['medium','m7','A battery with EMF ε, internal resistance r, and load R supplies current I. Which equation relates all of them?','emf-loop','The total resistance is R + r, so ε = I(R + r).'],
+ ['medium','m7','A battery has EMF ε, internal resistance r, and current I. Find its terminal voltage.','terminal','The terminal voltage drops by Ir: V = ε − Ir.'],
+ ['easy','m7','Several resistors are connected in series. Find their equivalent resistance.','r-ser','Series resistances add directly.'],
+ ['easy','m7','Several resistors are connected in parallel. Find their equivalent resistance.','r-par','Parallel resistances add by reciprocals.'],
+ ['hard','m7','At a circuit junction, several branch currents are known. Which law relates current entering and leaving?','kcl','Kirchhoff’s current law applies at a node: entering current equals leaving current.'],
+ ['hard','m7','A circuit problem asks you to add all potential rises and drops around a closed loop. Which law applies?','kvl','Kirchhoff’s voltage law states that the algebraic sum around a closed loop is zero.'],
+ ['hard','m6','Two capacitors are in series and the source voltage is known. You need the voltage across one capacitor after finding its charge. Which formula should you use first?','cap-ser','For series capacitors, first determine the equivalent capacitance using reciprocal addition, then use Q = CΔV.'],
+ ['hard','m7','A mixed circuit contains a series resistor feeding two parallel branches. Which method best begins the equivalent-resistance calculation?','r-par','Combine the parallel branch resistors first, then add that equivalent resistance to the series resistor.'],
+ ['hard','m5','A charged particle moves between two points in an electric field and its potential energy changes. Which relationship connects field work and the energy change?','work-u','The work done by the electric force equals the negative change in potential energy.']
+];
+const numericalProblems=[
+ ['Two point charges q₁ = +3.0 μC and q₂ = −2.0 μC are 0.40 m apart. Calculate their electric potential energy U.','U = kq₁q₂/r = (8.99×10⁹)(3.0×10⁻⁶)(−2.0×10⁻⁶)/0.40 = −0.135 J.'],
+ ['A +4.0 μC charge moves 0.20 m in the direction of a uniform 300 N/C electric field. Calculate the work done by the field.','W = qEd = (4.0×10⁻⁶)(300)(0.20) = 2.40×10⁻⁴ J.'],
+ ['A 2.0 μC test charge has electric potential energy U = 6.0×10⁻⁴ J at a point. Calculate the electric potential V.','V = U/q₀ = (6.0×10⁻⁴)/(2.0×10⁻⁶) = 300 V.'],
+ ['Calculate the electric potential 0.30 m from a +5.0 μC point charge.','V = kq/r = (8.99×10⁹)(5.0×10⁻⁶)/0.30 = 1.50×10⁵ V.'],
+ ['At point P, q₁ = +2.0 μC is 0.20 m away and q₂ = −3.0 μC is 0.50 m away. Calculate the net potential at P.','V = k(q₁/r₁ + q₂/r₂) = 8.99×10⁹[(2.0×10⁻⁶/0.20) + (−3.0×10⁻⁶/0.50)] = 8.99×10⁴ V.'],
+ ['The potentials are Vₐ = 120 V and Vᵦ = 40 V. Calculate the work per unit charge for motion from a to b.','W/q₀ = Vₐ − Vᵦ = 120 − 40 = 80 J/C.'],
+ ['A capacitor stores 24 μC at a potential difference of 12 V. Calculate its capacitance.','C = Q/ΔV = (24×10⁻⁶)/12 = 2.0×10⁻⁶ F = 2.0 μF.'],
+ ['A parallel-plate capacitor has A = 0.020 m² and d = 1.0 mm in vacuum. Calculate C.','C = ε₀A/d = (8.854×10⁻¹²)(0.020)/(1.0×10⁻³) = 1.77×10⁻¹⁰ F.'],
+ ['A capacitor originally has C₀ = 4.0 μF. A dielectric with k = 3.0 completely fills it. Calculate the new capacitance.','C = kC₀ = (3.0)(4.0 μF) = 12 μF.'],
+ ['A capacitor has Q = 8.0 nC and plate area A = 0.0040 m². Calculate the electric field between the plates.','E = Q/(ε₀A) = (8.0×10⁻⁹)/[(8.854×10⁻¹²)(0.0040)] = 2.26×10⁵ N/C.'],
+ ['Capacitors of 2.0 μF, 3.0 μF, and 5.0 μF are connected in parallel. Calculate Cₑq.','Cₑq = C₁ + C₂ + C₃ = 2.0 + 3.0 + 5.0 = 10 μF.'],
+ ['Capacitors of 6.0 μF and 3.0 μF are connected in series. Calculate Cₑq.','1/Cₑq = 1/6.0 + 1/3.0, so Cₑq = 2.0 μF.'],
+ ['A 10 μF capacitor is connected to 12 V. Calculate the energy stored.','U = ½C(ΔV)² = ½(10×10⁻⁶)(12²) = 7.20×10⁻⁴ J.'],
+ ['A charge of 36 C flows through a wire in 12 s. Calculate the average current.','I = Q/t = 36/12 = 3.0 A.'],
+ ['A current of 2.0 A flows through a wire with cross-sectional area 4.0 mm². Calculate J.','J = I/A = 2.0/(4.0×10⁻⁶) = 5.0×10⁵ A/m².'],
+ ['A wire has ρ = 1.7×10⁻⁸ Ω·m, L = 5.0 m, and A = 2.0×10⁻⁶ m². Calculate R.','R = ρL/A = (1.7×10⁻⁸)(5.0)/(2.0×10⁻⁶) = 0.0425 Ω.'],
+ ['A 12 V voltage is applied across a resistor carrying 3.0 A. Calculate R.','R = ΔV/I = 12/3.0 = 4.0 Ω.'],
+ ['A resistor has R₀ = 10 Ω at T₀ = 20°C. If α = 0.004/°C, calculate R at 70°C.','R = R₀[1 + α(T−T₀)] = 10[1 + 0.004(70−20)] = 12 Ω.'],
+ ['A device operates at 24 V and 2.0 A. Calculate its electrical power.','P = IV = (2.0)(24) = 48 W.'],
+ ['A 60 W lamp operates for 5.0 minutes. Calculate the electrical energy used.','E = PΔt = (60)(5.0×60) = 18,000 J.'],
+ ['A battery has ε = 12 V, internal resistance r = 0.50 Ω, and load R = 5.5 Ω. Calculate the current.','ε = I(R+r), so I = ε/(R+r) = 12/(5.5+0.50) = 2.0 A.'],
+ ['A battery has ε = 9.0 V, r = 0.20 Ω, and current I = 2.0 A. Calculate its terminal voltage.','V = ε − Ir = 9.0 − (2.0)(0.20) = 8.6 V.'],
+ ['Resistors of 4.0 Ω, 6.0 Ω, and 10 Ω are in series. Calculate Rₑq.','Rₑq = 4.0 + 6.0 + 10 = 20 Ω.'],
+ ['Resistors of 6.0 Ω and 3.0 Ω are in parallel. Calculate Rₑq.','1/Rₑq = 1/6.0 + 1/3.0, so Rₑq = 2.0 Ω.'],
+ ['At a junction, 5.0 A and 2.0 A enter while 4.0 A leaves. Calculate the unknown current leaving.','ΣI = 0: entering = leaving, so 5.0 + 2.0 = 4.0 + I; I = 3.0 A.'],
+ ['Around a loop, a 12 V battery supplies drops of 3 V, 4 V, and V. Calculate V.','ΣV = 0: 12 − 3 − 4 − V = 0, so V = 5 V.'],
+ ['Two capacitors, 6.0 μF and 3.0 μF, are in series across 18 V. Calculate the charge and the voltage across the 6.0 μF capacitor.','Cₑq = 2.0 μF; Q = CₑqV = (2.0 μF)(18 V) = 36 μC; V₆ = Q/C = 36/6.0 = 6.0 V.'],
+ ['A 4.0 Ω resistor is in series with a parallel pair of 6.0 Ω and 3.0 Ω resistors. Calculate the total resistance.','Parallel part: Rₚ = 2.0 Ω; total R = 4.0 + 2.0 = 6.0 Ω.'],
+ ['A charge moves between two points and its potential energy decreases by 0.020 J. Calculate the work done by the electric force.','W = −ΔU = −(−0.020) = 0.020 J.']
+];
+qs.forEach((q,i)=>{q[2]=numericalProblems[i][0];q[4]=numericalProblems[i][1]});
+function formatNumber(x){return Number(x.toPrecision(4)).toString()}
+function buildQuestionBank(){
+  const bank=[],k=8.99e9,eps=8.854e-12;
+  for(let v=0;v<7;v++){
+    const d=['easy','medium','hard'];
+    const add=(topic,id,prompt,solution,i)=>bank.push([d[(i+v)%3],topic,prompt,id,solution]);
+    let i=0;
+    let q1=(v+2)*1e-6,q2=-(v+1)*1e-6,r=.20+.05*v,u=k*q1*q2/r;
+    add('m5','u-points',`Set ${v+1}: q₁ = ${(v+2).toFixed(1)} μC and q₂ = ${-(v+1).toFixed(1)} μC are ${r.toFixed(2)} m apart. Calculate U.`,`U = kq₁q₂/r = (${k.toExponential(2)})(${q1.toExponential(1)})(${q2.toExponential(1)})/${r.toFixed(2)} = ${formatNumber(u)} J.`,i++);
+    let q=(v+2)*1e-6,E=150+50*v,dist=.10+.05*v,w=q*E*dist;
+    add('m5','work-field',`Set ${v+1}: A ${(v+2).toFixed(1)} μC charge moves ${dist.toFixed(2)} m along a ${E} N/C uniform field. Calculate W.`,`W = qEd = (${q.toExponential(1)})(${E})(${dist.toFixed(2)}) = ${formatNumber(w)} J.`,i++);
+    let U=(v+1)*2e-4,qt=(v+1)*1e-6,V=U/qt;
+    add('m5','potential',`Set ${v+1}: A ${(qt/1e-6).toFixed(1)} μC test charge has U = ${U.toExponential(1)} J. Calculate V.`,`V = U/q₀ = (${U.toExponential(1)})/(${qt.toExponential(1)}) = ${formatNumber(V)} V.`,i++);
+    q=(v+2)*1e-6;r=.20+.10*v;V=k*q/r;
+    add('m5','v-point',`Set ${v+1}: Calculate V ${r.toFixed(2)} m from a ${(q/1e-6).toFixed(1)} μC point charge.`,`V = kq/r = (${k.toExponential(2)})(${q.toExponential(1)})/${r.toFixed(2)} = ${formatNumber(V)} V.`,i++);
+    let qa=(v+2)*1e-6,qb=-(v+1)*1e-6,ra=.20+.05*v,rb=.40+.05*v;V=k*(qa/ra+qb/rb);
+    add('m5','v-many',`Set ${v+1}: At P, q₁ = ${(qa/1e-6).toFixed(1)} μC is ${ra.toFixed(2)} m away and q₂ = ${(qb/1e-6).toFixed(1)} μC is ${rb.toFixed(2)} m away. Calculate net V.`,`V = k(q₁/r₁ + q₂/r₂) = ${formatNumber(V)} V.`,i++);
+    let va=100+20*v,vb=20+5*v;
+    add('m5','v-work',`Set ${v+1}: Vₐ = ${va} V and Vᵦ = ${vb} V. Calculate W/q₀ from a to b.`,`W/q₀ = Vₐ − Vᵦ = ${va} − ${vb} = ${va-vb} J/C.`,i++);
+    let Q=(v+2)*12e-6, dv=6+2*v,C=Q/dv;
+    add('m6','cap-basic',`Set ${v+1}: A capacitor stores ${(Q/1e-6).toFixed(1)} μC at ${dv} V. Calculate C.`,`C = Q/ΔV = (${Q.toExponential(1)})/${dv} = ${formatNumber(C)} F.`,i++);
+    let A=.010+.005*v,sep=(.5+.2*v)*1e-3;C=eps*A/sep;
+    add('m6','cap-plate',`Set ${v+1}: A vacuum parallel-plate capacitor has A = ${A.toFixed(3)} m² and d = ${(sep*1e3).toFixed(2)} mm. Calculate C.`,`C = ε₀A/d = (${eps.toExponential(3)})(${A.toFixed(3)})/${sep.toExponential(1)} = ${formatNumber(C)} F.`,i++);
+    let c0=2+v,kd=2+(v%4);C=kd*c0;
+    add('m6','cap-dielectric',`Set ${v+1}: C₀ = ${c0} μF and a dielectric k = ${kd} fills the capacitor. Calculate C.`,`C = kC₀ = (${kd})(${c0} μF) = ${C} μF.`,i++);
+    Q=(v+2)*4e-9;A=.002+.001*v;let field=Q/(eps*A);
+    add('m6','cap-field',`Set ${v+1}: A capacitor has Q = ${(Q/1e-9).toFixed(1)} nC and A = ${A.toFixed(4)} m². Calculate E.`,`E = Q/(ε₀A) = ${formatNumber(field)} N/C.`,i++);
+    let cA=1+v,cB=2+v,cC=3+v,ceq=cA+cB+cC;
+    add('m6','cap-par',`Set ${v+1}: ${cA} μF, ${cB} μF, and ${cC} μF capacitors are in parallel. Calculate Cₑq.`,`Cₑq = ${cA} + ${cB} + ${cC} = ${ceq} μF.`,i++);
+    cA=2+v;cB=4+2*v;ceq=cA*cB/(cA+cB);
+    add('m6','cap-ser',`Set ${v+1}: ${cA} μF and ${cB} μF capacitors are in series. Calculate Cₑq.`,`1/Cₑq = 1/${cA} + 1/${cB}; Cₑq = ${formatNumber(ceq)} μF.`,i++);
+    let cap=(2+v)*1e-6,vol=6+2*v,energy=.5*cap*vol*vol;
+    add('m6','cap-energy',`Set ${v+1}: A ${(cap/1e-6).toFixed(1)} μF capacitor is connected to ${vol} V. Calculate stored energy.`,`U = ½C(ΔV)² = ½(${cap.toExponential(1)})(${vol}²) = ${formatNumber(energy)} J.`,i++);
+    let charge=12+6*v,time=2+v,current=charge/time;
+    add('m7','current',`Set ${v+1}: ${charge} C flows through a wire in ${time} s. Calculate I.`,`I = Q/t = ${charge}/${time} = ${formatNumber(current)} A.`,i++);
+    let area=(1+v)*1e-6;current=1.5+.5*v;let density=current/area;
+    add('m7','density',`Set ${v+1}: I = ${current.toFixed(1)} A flows through A = ${(area*1e6).toFixed(1)} mm². Calculate J.`,`J = I/A = ${current.toFixed(1)}/(${area.toExponential(1)}) = ${formatNumber(density)} A/m².`,i++);
+    let rho=1.7e-8,L=2+v;area=(1+v)*1e-6;let resistance=rho*L/area;
+    add('m7','resistivity',`Set ${v+1}: ρ = 1.7×10⁻⁸ Ω·m, L = ${L} m, and A = ${(area*1e6).toFixed(1)} mm². Calculate R.`,`R = ρL/A = ${formatNumber(resistance)} Ω.`,i++);
+    let voltage=6+3*v;current=1+v;resistance=voltage/current;
+    add('m7','ohm',`Set ${v+1}: A resistor has ${voltage} V across it and carries ${current} A. Calculate R.`,`R = ΔV/I = ${voltage}/${current} = ${formatNumber(resistance)} Ω.`,i++);
+    let R0=5+v,alpha=.004,T0=20,T=40+10*v;resistance=R0*(1+alpha*(T-T0));
+    add('m7','temp-r',`Set ${v+1}: R₀ = ${R0} Ω at ${T0}°C, α = 0.004/°C, and T = ${T}°C. Calculate R.`,`R = R₀[1+α(T−T₀)] = ${formatNumber(resistance)} Ω.`,i++);
+    voltage=10+2*v;current=1+v;let power=voltage*current;
+    add('m7','power',`Set ${v+1}: A device operates at ${voltage} V and ${current} A. Calculate P.`,`P = IV = (${current})(${voltage}) = ${power} W.`,i++);
+    power=20+10*v;time=30+15*v;let energyUsed=power*time;
+    add('m7','energy',`Set ${v+1}: A ${power} W device runs for ${time} s. Calculate energy used.`,`E = PΔt = (${power})(${time}) = ${energyUsed} J.`,i++);
+    let emf=6+2*v,internal=.10+.05*v,load=2+v,currentBattery=emf/(load+internal);
+    add('m7','emf-loop',`Set ${v+1}: ε = ${emf} V, r = ${internal.toFixed(2)} Ω, and R = ${load} Ω. Calculate I.`,`I = ε/(R+r) = ${emf}/(${load}+${internal.toFixed(2)}) = ${formatNumber(currentBattery)} A.`,i++);
+    emf=9+v;internal=.10+.05*v;current=1+.5*v;let terminal=emf-current*internal;
+    add('m7','terminal',`Set ${v+1}: ε = ${emf} V, r = ${internal.toFixed(2)} Ω, and I = ${current.toFixed(1)} A. Calculate terminal V.`,`V = ε−Ir = ${emf}−(${current.toFixed(1)})(${internal.toFixed(2)}) = ${formatNumber(terminal)} V.`,i++);
+    let r1=2+v,r2=3+v,r3=4+v,series=r1+r2+r3;
+    add('m7','r-ser',`Set ${v+1}: ${r1} Ω, ${r2} Ω, and ${r3} Ω resistors are in series. Calculate Rₑq.`,`Rₑq = ${r1} + ${r2} + ${r3} = ${series} Ω.`,i++);
+    r1=2+v;r2=4+v;let parallel=r1*r2/(r1+r2);
+    add('m7','r-par',`Set ${v+1}: ${r1} Ω and ${r2} Ω resistors are in parallel. Calculate Rₑq.`,`Rₑq = R₁R₂/(R₁+R₂) = ${formatNumber(parallel)} Ω.`,i++);
+    let in1=2+v,in2=1+v,out1=1,unknown=in1+in2-out1;
+    add('m7','kcl',`Set ${v+1}: ${in1} A and ${in2} A enter a junction; ${out1} A leaves. Calculate the other leaving current.`,`ΣI = 0: I = ${in1}+${in2}−${out1} = ${unknown} A.`,i++);
+    let source=10+2*v,drop1=2+v,drop2=1+v,drop3=source-drop1-drop2;
+    add('m7','kvl',`Set ${v+1}: A loop has a ${source} V source and drops of ${drop1} V, ${drop2} V, and V. Calculate V.`,`ΣV = 0: V = ${source}−${drop1}−${drop2} = ${drop3} V.`,i++);
+    cA=3+v;cB=6+v;vol=12+2*v;ceq=cA*cB/(cA+cB);let seriesCharge=ceq*vol,volA=seriesCharge/cA;
+    add('m6','cap-ser',`Set ${v+1}: ${cA} μF and ${cB} μF capacitors are in series across ${vol} V. Calculate Q and the voltage across the ${cA} μF capacitor.`,`Cₑq = ${formatNumber(ceq)} μF; Q = CₑqV = ${formatNumber(seriesCharge)} μC; V₁ = Q/C₁ = ${formatNumber(volA)} V.`,i++);
+    r1=2+v;r2=4+v;r3=6+v;parallel=r2*r3/(r2+r3);series=r1+parallel;
+    add('m7','r-par',`Set ${v+1}: A ${r1} Ω resistor is in series with parallel ${r2} Ω and ${r3} Ω resistors. Calculate total R.`,`Rₚ = ${formatNumber(parallel)} Ω; Rtotal = ${r1} + ${formatNumber(parallel)} = ${formatNumber(series)} Ω.`,i++);
+    let change=-(.01+.005*v),work=-change;
+    add('m5','work-u',`Set ${v+1}: Electric potential energy decreases by ${(Math.abs(change)).toFixed(3)} J. Calculate work by the electric force.`,`W = −ΔU = −(${change.toFixed(3)}) = ${work.toFixed(3)} J.`,i++);
+  }
+  return bank;
+}
+qs.length=0;qs.push(...buildQuestionBank());
+function buildAdditionalBank(){
+  const bank=[],g=9.8,mu0=4*Math.PI*1e-7,c=3e8,h=6.63e-34;
+  for(let v=0;v<7;v++){
+    const d=['easy','medium','hard'];let i=0;
+    const add=(topic,id,prompt,solution)=>bank.push([d[(i+v)%3],topic,prompt,id,solution]),set=v+1;
+    let rho=1000,depth=2+v,pressure=101325+rho*g*depth;
+    add('m1','fluid-pressure',`Set ${set}: Find the absolute pressure ${depth} m below the surface of water.`,`P = P₀ + ρgh = 101325 + (1000)(${g})(${depth}) = ${pressure.toFixed(0)} Pa`);i++;
+    let a1=(2+v)*1e-3,a2=(4+v)*1e-2,f1=100+50*v,f2=f1*a2/a1;
+    add('m1','pascal',`Set ${set}: A ${f1} N force acts on a ${a1.toExponential(1)} m² small piston. The large piston has area ${a2.toExponential(1)} m². Find F₂.`,`F₂ = F₁A₂/A₁ = ${f1}(${a2.toExponential(1)})/(${a1.toExponential(1)}) = ${formatNumber(f2)} N`);i++;
+    let volume=.010+.005*v,buoyant=rho*volume*g;
+    add('m1','buoyant',`Set ${set}: An object displaces ${volume.toFixed(3)} m³ of water. Calculate the buoyant force.`,`Fᵦ = ρVg = (1000)(${volume.toFixed(3)})(${g}) = ${formatNumber(buoyant)} N`);i++;
+    let alpha=12e-6,L0=2+v,dT=30+5*v,deltaL=alpha*L0*dT;
+    add('m2','linear-exp',`Set ${set}: A ${L0} m steel rod with α = 12×10⁻⁶/°C warms by ${dT}°C. Find ΔL.`,`ΔL = αL₀ΔT = (12×10⁻⁶)(${L0})(${dT}) = ${formatNumber(deltaL)} m`);i++;
+    let mass=1+.5*v,heatCap=4186,tempChange=5+2*v,heat=mass*heatCap*tempChange;
+    add('m2','heat-temp',`Set ${set}: Heat ${mass.toFixed(1)} kg of water through ${tempChange}°C. Use c = 4186 J/(kg·°C). Find Q.`,`Q = mcΔT = (${mass.toFixed(1)})(4186)(${tempChange}) = ${formatNumber(heat)} J`);i++;
+    let iceMass=.05+.01*v,latent=3.34e5,latentHeat=iceMass*latent;
+    add('m2','latent-heat',`Set ${set}: Melt ${iceMass.toFixed(2)} kg of ice. Use Lf = 3.34×10⁵ J/kg. Find Q.`,`Q = mLf = (${iceMass.toFixed(2)})(3.34×10⁵) = ${formatNumber(latentHeat)} J`);i++;
+    let qheat=1000+500*v,wwork=400+200*v,dU=qheat-wwork;
+    add('m2','first-law',`Set ${set}: A system receives ${qheat} J of heat and does ${wwork} J of work. Find ΔU.`,`ΔU = Q − W = ${qheat} − ${wwork} = ${dU} J`);i++;
+    let n=(2+v)*1e12,echarge=1.602e-19,totalCharge=n*echarge;
+    add('m3','charge-quant',`Set ${set}: A body gains ${(n/1e12).toFixed(1)}×10¹² electrons. Find the magnitude of its charge.`,`|Q| = ne = (${n.toExponential(1)})(1.602×10⁻¹⁹) = ${formatNumber(totalCharge)} C`);i++;
+    let q1=(2+v)*1e-6,q2=(1+v)*1e-6,dist=.20+.05*v,force=8.99e9*q1*q2/(dist*dist);
+    add('m3','coulomb-force',`Set ${set}: Charges ${(q1/1e-6).toFixed(1)} μC and ${(q2/1e-6).toFixed(1)} μC are ${dist.toFixed(2)} m apart. Find Fe.`,`Fₑ = k|q₁q₂|/r² = ${formatNumber(force)} N`);i++;
+    let chargeField=(2+v)*1e-6,rfield=.20+.05*v,efield=8.99e9*chargeField/(rfield*rfield);
+    add('m4','field-point',`Set ${set}: Find E ${rfield.toFixed(2)} m from a ${(chargeField/1e-6).toFixed(1)} μC point charge.`,`E = k|q|/r² = ${formatNumber(efield)} N/C`);i++;
+    let qfield=(2+v)*1e-6,ef=1000+500*v,fe=qfield*ef;
+    add('m4','field-force',`Set ${set}: A ${(qfield/1e-6).toFixed(1)} μC charge is in an ${ef} N/C field. Find F.`,`F = qE = (${qfield.toExponential(1)})(${ef}) = ${formatNumber(fe)} N`);i++;
+    let qmag=(2+v)*1e-6,vmag=1000+250*v,bmag=.20+.05*v,theta=90,fmag=qmag*vmag*bmag;
+    add('m8','mag-charge',`Set ${set}: A ${(qmag/1e-6).toFixed(1)} μC charge moves at ${vmag} m/s perpendicular to a ${bmag.toFixed(2)} T field. Find F.`,`F = qvB sinθ = (${qmag.toExponential(1)})(${vmag})(${bmag}) = ${formatNumber(fmag)} N`);i++;
+    let currentWire=2+v,length=0.20+.05*v,bwire=.30+.05*v,wireForce=currentWire*length*bwire;
+    add('m8','mag-wire',`Set ${set}: A ${currentWire} A current flows through a ${length.toFixed(2)} m wire perpendicular to a ${bwire.toFixed(2)} T field. Find F.`,`F = ILB = (${currentWire})(${length.toFixed(2)})(${bwire.toFixed(2)}) = ${formatNumber(wireForce)} N`);i++;
+    let turns=500+100*v,solLength=.25+.05*v,solCurrent=1+.25*v,solB=mu0*(turns/solLength)*solCurrent;
+    add('m8','solenoid',`Set ${set}: A solenoid has ${turns} turns, length ${solLength.toFixed(2)} m, and current ${solCurrent.toFixed(2)} A. Find B inside.`,`B = μ₀nI = μ₀(N/L)I = ${formatNumber(solB)} T`);i++;
+    let fluxB=.20+.05*v,areaFlux=.010+.005*v,fluxAngle=0,flux=fluxB*areaFlux*Math.cos(fluxAngle);
+    add('m9','flux',`Set ${set}: A ${areaFlux.toFixed(3)} m² loop is perpendicular to a ${fluxB.toFixed(2)} T magnetic field. Find ΦB.`,`ΦB = BA cosθ = (${fluxB.toFixed(2)})(${areaFlux.toFixed(3)}) = ${formatNumber(flux)} Wb`);i++;
+    let coils=10+2*v,changeFlux=.04+.01*v,timeFlux=.20+.05*v,induced=coils*changeFlux/timeFlux;
+    add('m9','faraday',`Set ${set}: Flux through a ${coils}-turn coil changes by ${changeFlux.toFixed(2)} Wb in ${timeFlux.toFixed(2)} s. Find the emf magnitude.`,`|ε| = N|ΔΦB|/Δt = (${coils})(${changeFlux.toFixed(2)})/${timeFlux.toFixed(2)} = ${formatNumber(induced)} V`);i++;
+    let vp=120+20*v,np=500+50*v,ns=100+25*v,vs=vp*ns/np;
+    add('m9','transformer',`Set ${set}: A transformer has Vp = ${vp} V, Np = ${np}, and Ns = ${ns}. Find Vs.`,`Vs/Vp = Ns/Np, so Vs = ${vp}(${ns}/${np}) = ${formatNumber(vs)} V`);i++;
+    let bmot=.40+.05*v,lmot=.30+.05*v,vmot=2+.5*v,emot=bmot*lmot*vmot;
+    add('m9','motional-emf',`Set ${set}: A ${lmot.toFixed(2)} m rod moves at ${vmot.toFixed(1)} m/s through a ${bmot.toFixed(2)} T field. Find ε.`,`ε = BLv = (${bmot.toFixed(2)})(${lmot.toFixed(2)})(${vmot.toFixed(1)}) = ${formatNumber(emot)} V`);i++;
+    let freq=(4+v)*1e14,wavelength=c/freq;
+    add('m10','wave-light',`Set ${set}: Light has frequency ${(freq/1e14).toFixed(1)}×10¹⁴ Hz. Find its vacuum wavelength.`,`λ = c/f = (${c.toExponential(2)})/(${freq.toExponential(1)}) = ${formatNumber(wavelength)} m`);i++;
+    freq=(4+v)*1e14;let photon=h*freq;
+    add('m10','photon-energy',`Set ${set}: A photon has frequency ${(freq/1e14).toFixed(1)}×10¹⁴ Hz. Find its energy.`,`E = hf = (6.63×10⁻³⁴)(${freq.toExponential(1)}) = ${formatNumber(photon)} J`);i++;
+    let n1=1,n2=1.33,incident=20+5*v,refracted=Math.asin(n1*Math.sin(incident*Math.PI/180)/n2)*180/Math.PI;
+    add('m10','snell',`Set ${set}: Light enters water (n₂ = 1.33) from air (n₁ = 1.00) at θ₁ = ${incident}°. Find θ₂.`,`n₁sinθ₁ = n₂sinθ₂, so θ₂ = sin⁻¹[sin(${incident}°)/1.33] = ${formatNumber(refracted)}°`);i++;
+  }
+  return bank;
+}
+qs.push(...buildAdditionalBank());
+function moduleNumber(value){const match=String(value).match(/^m(?:odule\s*)?(\d+)/i);return match?Number(match[1]):99}
+formulas.sort((a,b)=>moduleNumber(a.topic)-moduleNumber(b.topic));
+qs.sort((a,b)=>moduleNumber(a[1])-moduleNumber(b[1]));
+attachAnswers();
+function attachAnswers(){qs.forEach(q=>{const multi=q[4].match(/Q = ([^;]+); V₁ = ([^.]+)/);if(multi){q[5]=`Q = ${multi[1]}; V = ${multi[2]}`;return}const match=q[4].match(/=\s*(-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*([^\s.]+)\.?$/);q[5]=match?`${match[1]} ${match[2]}`:q[4]})}
+function answerChoices(q){const correct=q[5],multi=correct.match(/^Q = ([^;]+); V = (.+)$/);if(multi){const qValue=multi[1],vValue=multi[2],qNum=Number(qValue.match(/-?[\d.]+/)[0]),vNum=Number(vValue.match(/-?[\d.]+/)[0]);return shuffle([correct,`Q = ${qValue}; V = ${formatNumber(vNum*.5)} V`,`Q = ${formatNumber(qNum*2)} μC; V = ${vValue}`,`Q = ${qValue}; V = ${formatNumber(vNum*2)} V`])}const match=correct.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*(.*)$/);if(!match)return shuffle([correct,'Cannot be determined','Not enough information','None of these']);const value=Number(match[1]),unit=match[2];return shuffle([correct,`${formatNumber(value*.5)} ${unit}`,`${formatNumber(value*2)} ${unit}`,`${formatNumber(-value)} ${unit}`])}
+attachAnswers();
+function shuffle(a){return a.sort(()=>Math.random()-0.5)}
+function renderFormulas(){document.getElementById('formulas').innerHTML=formulas.map(f=>`<div class="formula"><strong>${f.topic}</strong><div>${f.name}</div><div class="eq">${f.eq}</div><small>${f.use}</small></div>`).join('')}
+function renderConstants(){document.getElementById('constants').innerHTML=constants.map(c=>`<div class="constant"><strong>${c.name}</strong><div class="eq">${c.eq}</div><small>${c.note}</small></div>`).join('')}
+let active=[],index=0,score=0,answered=false,results=[];
+function getAvailableQuestions(){const d=document.getElementById('difficulty').value,t=document.getElementById('topic').value;return qs.filter(q=>(d==='mixed'||q[0]===d)&&(t==='all'||q[1]===t))}
+function updateAmountLimit(){const available=getAvailableQuestions().length,maxPerSession=Math.min(50,available),amount=document.getElementById('amount'),requested=+amount.value;if(requested>maxPerSession) amount.value=maxPerSession;amount.max=maxPerSession;document.getElementById('amountHint').textContent=`Available: ${available} · Maximum per session: ${maxPerSession}`}
+function startQuiz(){const amount=document.getElementById('amount'),pool=getAvailableQuestions(),maxPerSession=Math.min(50,pool.length),n=Math.max(1,Math.min(+amount.value||1,maxPerSession));amount.value=n;active=shuffle(pool.slice()).slice(0,n);index=0;score=0;results=[];document.getElementById('result').classList.remove('active');document.getElementById('quiz').classList.add('active');showQuestion()}
+function showQuestion(){answered=false;const q=active[index],topic=formulas.find(f=>f.id===q[3]);const choices=answerChoices(q);document.getElementById('counter').textContent=`Question ${index+1} of ${active.length}`;document.getElementById('scoreLive').textContent=`Answered: ${index}/${active.length}`;document.getElementById('bar').style.width=`${index/active.length*100}%`;document.getElementById('questionArea').innerHTML=`<span class="topic">${topic.topic}</span><p class="question">${q[2]}<small class="rounding">Round only your final answer to 3 significant figures. Round up when the next digit is 5 or higher; do not round intermediate steps.</small></p><div class="choices">${choices.map((a,i)=>`<button class="choice" data-answer="${a}"><span class="letter">${String.fromCharCode(65+i)}.</span><span class="eq">${a}</span></button>`).join('')}</div><div class="feedback" id="feedback"></div>`;document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(b,q,topic));document.getElementById('next').disabled=true;document.getElementById('next').textContent=index===active.length-1?'See results':'Next question'}
+function answer(btn,q,topic){if(answered)return;answered=true;const selected=btn.dataset.answer;results.push({question:q,topic,selected,correct:selected===q[5]});document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add('selected')});document.getElementById('scoreLive').textContent=`Answered: ${results.length}/${active.length}`;document.getElementById('next').disabled=false}
+function next(){if(!answered)return;if(index<active.length-1){index++;showQuestion()}else showResult()}
+function showResult(){score=results.filter(r=>r.correct).length;const pct=Math.round(score/active.length*100),grid=results.map((r,i)=>`<div class="review-cell ${r.correct?'correct':'incorrect'}"><small>Question ${i+1}</small><b>${r.correct?'✓':'✕'}</b><small>${r.correct?'Right':'Wrong'}</small></div>`).join(''),wrong=results.filter(r=>!r.correct).map((r,i)=>{const number=results.indexOf(r)+1;return `<div class="wrong-detail"><b>Question ${number}</b><div>Your answer: ${r.selected}</div><div>Correct answer: ${r.question[5]}</div><div><b>Formula:</b> ${r.topic.eq}</div><div><b>Worked calculation:</b> ${r.question[4]}</div></div>`}).join('');document.getElementById('quiz').classList.remove('active');document.getElementById('result').classList.add('active');document.getElementById('result').innerHTML=`<div class="result"><h2>Practice complete</h2><div class="score">${score}/${active.length}</div><p>${pct>=90?'Excellent calculation accuracy.':pct>=70?'Good work. Review the calculations you missed.':'Keep practicing. Focus on selecting the formula, substituting carefully, and rounding only at the end.'}</p><h3>Answer grid</h3><div class="review-grid">${grid}</div>${wrong?`<h3>Questions to review</h3><div class="wrong-details">${wrong}</div>`:'<p class="muted">You got every question right.</p>'}<button class="primary" id="again">Try another set</button><div class="review-list"><div class="review-item"><b>Rounding rule</b><span class="muted">Round only the final answer to 3 significant figures. Round up when the next digit is 5 or higher.</span></div></div></div>`;document.getElementById('again').onclick=()=>{document.getElementById('result').classList.remove('active');document.getElementById('setupGrid').scrollIntoView({behavior:'smooth'})}}
+document.getElementById('start').onclick=startQuiz;document.getElementById('next').onclick=next;document.getElementById('restart').onclick=()=>{document.getElementById('quiz').classList.remove('active');document.getElementById('setupGrid').scrollIntoView({behavior:'smooth'})};document.getElementById('difficulty').onchange=updateAmountLimit;document.getElementById('topic').onchange=updateAmountLimit;renderFormulas();renderConstants();updateAmountLimit();
+</script>
+</body></html>
